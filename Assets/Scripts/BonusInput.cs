@@ -11,45 +11,51 @@ public class BonusInput : MonoBehaviour
     private Vector2 RotateDirection;
     private float AngleZ;
     private float AngleX;
+    private float torqueZ;
+    private float torqueX;
     
     private void Start()
     {
         MazeRB = GetComponent<Rigidbody>();
     }
-    private void Update()
-    {
-        AngleZ = transform.rotation.eulerAngles.z;
-        Debug.Log(AngleZ);
-        AngleX = transform.eulerAngles.x;
-        if(AngleZ > 180)
-        {
-            AngleZ -= 360;
-        }
-        if(AngleX > 180)
-        {
-            AngleX -= 360;
-        }
-        if(Mathf.Abs(AngleZ) >= RotationLimit)
-        {
-            //MazeRB.angularVelocity = Vector3.zero;
-            AngleZ = RotationLimit;
-        }
-        if (Mathf.Abs(AngleX) >= RotationLimit)
-        {
-            //MazeRB.angularVelocity = Vector3.zero;
-        }
 
-    }
     private void FixedUpdate()
     {
+        AngleZ = NormalizeAngle(transform.eulerAngles.z);
+        AngleX = NormalizeAngle(transform.eulerAngles.x);
+
+        torqueZ = -RotateDirection.x * Force;
+        torqueX = RotateDirection.y * Force;
+
+        
         if (Input.touchCount > 0)
         {
             RotateDirection = Input.GetTouch(0).deltaPosition;
             MazeRB.constraints &= ~(RigidbodyConstraints.FreezeRotationX | RigidbodyConstraints.FreezeRotationZ); // Разморозить
-            MazeRB.AddTorque(-RotateDirection.y*Force, 0, -RotateDirection.x*Force);
+
+            if (AngleZ >= RotationLimit && torqueZ >= 0 || AngleZ <= -RotationLimit && torqueZ <= 0)
+            {
+                MazeRB.angularVelocity = Vector3.zero;
+            }
+
+            if (AngleX >= RotationLimit && torqueX >=0 || AngleX <= -RotationLimit && torqueX <=0)
+            {
+                MazeRB.angularVelocity = Vector3.zero;
+            }
+
+            MazeRB.AddTorque(torqueX, 0, torqueZ);
         }
         else
-            // Через некоторое время или когда скорость упадет:
+            // Заморозить
             MazeRB.constraints |= RigidbodyConstraints.FreezeRotationZ | RigidbodyConstraints.FreezeRotationX;
+    }
+
+    private float NormalizeAngle(float angle)
+    {
+        if(angle > 180)
+        {
+            angle -= 360;
+        }
+        return angle;
     }
 }

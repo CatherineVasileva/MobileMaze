@@ -19,6 +19,11 @@ public class MySceneManager : MonoBehaviour
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex +1);
     }
 
+    public void LoadMenu()
+    {
+        SceneManager.LoadScene(0);
+    }
+
     private void OnTriggerEnter(Collider other)
     {
         if (other.TryGetComponent(out gameManager))
