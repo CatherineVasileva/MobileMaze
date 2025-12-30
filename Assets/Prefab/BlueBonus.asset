@@ -1,0 +1,17 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a65689ea72058c479c578a21bc43ee3, type: 3}
+  m_Name: BlueBonus
+  m_EditorClassIdentifier: 
+  ScoreCount: 2
+  DeathPartSystem: {fileID: 2699827285268355224, guid: ca40d210f8993c447b220540d6a002bf, type: 3}
+  CollectSound: {fileID: 8300000, guid: 40fac76a7ea057844ad2cfdcf0f2e448, type: 3}
