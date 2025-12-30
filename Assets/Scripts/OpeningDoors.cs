@@ -1,5 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class OpeningDoors : MonoBehaviour
@@ -12,6 +10,7 @@ public class OpeningDoors : MonoBehaviour
     {
         Animator = GetComponent<Animator>();
     }
+
     private void OnTriggerEnter(Collider other)
     {
         if (other.TryGetComponent(out gameManager))
@@ -23,7 +22,6 @@ public class OpeningDoors : MonoBehaviour
                 Animator.SetTrigger(Open);
                 gameManager.DeleteKey();
             }
-            
         }
     }
 }

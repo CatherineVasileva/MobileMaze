@@ -1,5 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class CrashWall : MonoBehaviour
@@ -10,8 +8,6 @@ public class CrashWall : MonoBehaviour
     [SerializeField] AudioClip BrokenGlass;
     public float Force;
 
-    
-
     private void OnCollisionEnter(Collision collision)
     {
         if(collision.relativeVelocity.magnitude > SpeedMinimum)
@@ -19,6 +15,7 @@ public class CrashWall : MonoBehaviour
             AudioSource.PlayClipAtPoint(BrokenGlass, transform.position);
             GameObject thisWall = Instantiate(BrokenWall, transform.position, BrokenWallRotation);
             Destroy(gameObject);
+
             foreach(Transform Child in thisWall.transform)
             {
               Rigidbody ChildRB = Child.GetComponent<Rigidbody>();

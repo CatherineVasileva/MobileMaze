@@ -4,6 +4,7 @@ public class InputSystem : MonoBehaviour
 {
     [SerializeField] Rigidbody RigidBody;
     private Vector2 TouchDirection;
+
     private void Update()
     {
         if(Input.touchCount > 0)

@@ -5,8 +5,9 @@ using UnityEngine;
 public class Key : MonoBehaviour
 {
     [SerializeField] GameObject DeathPartSystem;
-    private GameManager gameManager;
     [SerializeField] AudioClip CollectKeySound;
+    private GameManager gameManager;
+    
     private void OnTriggerEnter(Collider other)
     {
         if (other.TryGetComponent(out gameManager))

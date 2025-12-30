@@ -1,17 +1,16 @@
 using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class Obstacle : MonoBehaviour
 {
-
     [SerializeField] float TimeBetweenFires;
     [SerializeField] AudioClip FireSound;
+    [SerializeField] GameObject PlayerFire;
     private ParticleSystem ConnectedFire;
     private bool isActive;
     private GameManager gameManager;
-    [SerializeField] GameObject PlayerFire;
     private Collider Trigger;
+
     private void Start()
     {
         ConnectedFire = transform.GetChild(0).GetComponent<ParticleSystem>();
@@ -24,6 +23,7 @@ public class Obstacle : MonoBehaviour
         {
             StartCoroutine(StartFire());
         }
+
         if (ConnectedFire.isPlaying)
         {
             Trigger.enabled = true;
@@ -31,7 +31,6 @@ public class Obstacle : MonoBehaviour
         else
             Trigger.enabled = false;
     }
-    
     
     private void OnTriggerEnter(Collider other)
     {

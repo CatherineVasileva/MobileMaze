@@ -1,6 +1,3 @@
-using Cinemachine.Utility;
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class BonusInput : MonoBehaviour
@@ -27,7 +24,6 @@ public class BonusInput : MonoBehaviour
         torqueZ = -RotateDirection.x * Force;
         torqueX = RotateDirection.y * Force;
 
-        
         if (Input.touchCount > 0)
         {
             RotateDirection = Input.GetTouch(0).deltaPosition;
@@ -45,9 +41,8 @@ public class BonusInput : MonoBehaviour
 
             MazeRB.AddTorque(torqueX, 0, torqueZ);
         }
-        else
-            // Заморозить
-            MazeRB.constraints |= RigidbodyConstraints.FreezeRotationZ | RigidbodyConstraints.FreezeRotationX;
+        else         
+            MazeRB.constraints |= RigidbodyConstraints.FreezeRotationZ | RigidbodyConstraints.FreezeRotationX;// Заморозить
     }
 
     private float NormalizeAngle(float angle)
